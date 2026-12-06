@@ -1,0 +1,18 @@
+node_modules/
+bridge/dist/
+.env
+# Firebase native config files are per-project secrets-ish; keep them out of git.
+google-services.json
+GoogleService-Info.plist
+android/app/google-services.json
+ios/App/App/GoogleService-Info.plist
+# Platform build output
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+ios/App/build/
+ios/App/Pods/
+*.keystore
+*.jks
+*.p8

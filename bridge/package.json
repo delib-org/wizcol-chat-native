@@ -1,0 +1,20 @@
+{
+  "name": "@wizcol/chat-native-bridge",
+  "version": "0.1.0",
+  "description": "Web-side bridge for the WizCol Chat native shell: native push token, notification taps, icon badge and native Google sign-in. Safe to import on the web: every function is a no-op outside the native app.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor-firebase/authentication": "^8.0.0",
+    "@capacitor-firebase/messaging": "^8.0.0",
+    "@capawesome/capacitor-badge": "^8.0.0",
+    "firebase": "^12.0.0"
+  }
+}

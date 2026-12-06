@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.org.wizcol.chat"],
+        "components": [
+          { "/": "/q/*", "comment": "Questions / discussions" },
+          { "/": "/invite/*", "comment": "Invites" }
+        ]
+      }
+    ]
+  }
+}

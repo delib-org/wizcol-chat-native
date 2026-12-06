@@ -1,0 +1,36 @@
+{
+  "name": "wizcol-chat-native",
+  "version": "0.1.0",
+  "description": "Native (Capacitor 8) shell for WizCol Chat: push, icon badge, native Google sign-in, app links",
+  "scripts": {
+    "bridge:build": "tsc -p bridge/tsconfig.json",
+    "typecheck": "tsc -p bridge/tsconfig.json --noEmit",
+    "sync": "cap sync",
+    "open:ios": "cap open ios",
+    "open:android": "cap open android",
+    "run:ios": "cap run ios",
+    "run:android": "cap run android",
+    "dev:ios": "CHAT_URL=${CHAT_URL:-http://localhost:3005} cap run ios",
+    "dev:android": "CHAT_URL=${CHAT_URL:-http://10.0.2.2:3005} cap run android"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@capacitor-firebase/authentication": "^8.7.0",
+    "@capacitor-firebase/messaging": "^8.7.0",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capawesome/capacitor-badge": "^8.0.4",
+    "firebase": "^12.19.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
