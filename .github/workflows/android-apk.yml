@@ -1,0 +1,68 @@
+# Builds an installable Android APK (debug-signed) for testing on phones.
+# Download it from the run's "Artifacts" section, copy to the phone, install.
+#
+# Needs the repository secret GOOGLE_SERVICES_JSON = the full content of the
+# google-services.json file for the Android app (Firebase console). Without it
+# the Firebase plugins crash at launch, so the build stops early.
+name: Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      chat_url:
+        description: 'Chat site the app opens (empty = repository variable CHAT_URL, else the default in capacitor.config.ts)'
+        required: false
+        type: string
+  push:
+    branches: [main]
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Firebase config
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::Add the GOOGLE_SERVICES_JSON repository secret (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+
+      - run: npm ci
+
+      - name: Sync web config into Android
+        env:
+          CHAT_URL: ${{ inputs.chat_url || vars.CHAT_URL }}
+        run: |
+          if [ -z "$CHAT_URL" ]; then unset CHAT_URL; fi
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wizcol-chat-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
